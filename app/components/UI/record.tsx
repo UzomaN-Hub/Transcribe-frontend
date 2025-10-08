@@ -1,45 +1,54 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { uploadRecordedAudio } from "../../../utils/api";
-import RecordRTC from "recordrtc";
+import RecordRTC from "recordrtc"; // Import RecordRTC
 
 export default function Record() {
   const [isRecording, setIsRecording] = useState(false);
   const [transcription, setTranscription] = useState("");
   const [loading, setLoading] = useState(false);
-  const [recorder, setRecorder] = useState<any>(null);
-  const [stream, setStream] = useState<MediaStream | null>(null); 
 
-  // ✅ Start recording
+  // Use InstanceType<typeof RecordRTC> to get the instance type
+  const recorderRef = useRef<InstanceType<typeof RecordRTC> | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
   const startRecording = async () => {
-    const userStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    setStream(userStream); 
+    if (typeof window === "undefined" || !navigator.mediaDevices) {
+      console.error("Browser APIs not available.");
+      return;
+    }
 
-    const newRecorder = new RecordRTC(userStream, {
-      type: "audio",
-      mimeType: "audio/wav",
-      recorderType: RecordRTC.StereoAudioRecorder,
-      desiredSampRate: 16000, // 16kHz sample rate
-      numberOfAudioChannels: 1,
-    });
+    try {
+      const userStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = userStream;
 
-    newRecorder.startRecording();
-    setRecorder(newRecorder);
-    setIsRecording(true);
+      const newRecorder = new RecordRTC(userStream, {
+        type: "audio",
+        mimeType: "audio/wav",
+        recorderType: RecordRTC.StereoAudioRecorder,
+        desiredSampRate: 16000,
+        numberOfAudioChannels: 1,
+      });
+
+      newRecorder.startRecording();
+      recorderRef.current = newRecorder;
+      setIsRecording(true);
+    } catch (error) {
+      console.error("Error accessing microphone:", error);
+    }
   };
 
-  // this will stop recording and upload
   const stopRecording = async () => {
-    if (!recorder) return;
+    if (!recorderRef.current) return;
 
     setLoading(true);
-    recorder.stopRecording(async () => {
-      const blob = recorder.getBlob();
+    recorderRef.current.stopRecording(async () => {
+      // this ensures current is not null before calling getBlob
+      const blob = recorderRef.current!.getBlob();
 
-      // this will turn off mic completely
-      if (stream) {
-        stream.getTracks().forEach((track) => track.stop());
-        setStream(null);
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
       }
 
       try {
@@ -50,9 +59,23 @@ export default function Record() {
       } finally {
         setLoading(false);
         setIsRecording(false);
+        recorderRef.current = null;
       }
     });
   };
+
+  useEffect(() => {
+    return () => {
+      if (recorderRef.current) {
+        recorderRef.current.destroy();
+        recorderRef.current = null;
+      }
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+      }
+    };
+  }, []);
 
   return (
     <div className="p-4 space-y-4">
