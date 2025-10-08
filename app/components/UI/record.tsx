@@ -8,7 +8,7 @@ export default function Record() {
   const [transcription, setTranscription] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Use InstanceType<typeof RecordRTC> to get the instance type
+  // Corrected line: Use InstanceType<typeof RecordRTC> to get the instance type
   const recorderRef = useRef<InstanceType<typeof RecordRTC> | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
@@ -43,7 +43,7 @@ export default function Record() {
 
     setLoading(true);
     recorderRef.current.stopRecording(async () => {
-      // this ensures current is not null before calling getBlob
+      // Ensure current is not null before calling getBlob
       const blob = recorderRef.current!.getBlob();
 
       if (streamRef.current) {
