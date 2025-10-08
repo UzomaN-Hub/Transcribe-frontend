@@ -1,0 +1,47 @@
+import { AudioLines, FileText, Plus, User } from "lucide-react";
+import Link from "next/link";
+import AddModal from "@/app/components/UI/Addmodal"
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="relative min-h-screen flex flex-col">
+      <div className="absolute inset-0 bg-cover bg-center animate-fade-bgd"></div>
+
+      <div className="absolute inset-0 bg-black/40"></div> {/*for darkening*/}
+      <nav className="z-10 w-full flex items-center justify-between bg-white shadow-md px-6 py-4">
+        <Link href="/dashboard" className="text-2xl font-bold text-blue-600">
+          Transcribe
+        </Link>
+        
+        <AudioLines size={28} className="text-blue-600" />
+      </nav>
+    
+      {/* Main Content */}
+      <main className="z-10 flex-1 p-8">{children}</main>
+
+     
+      <footer className="z-10 w-full bg-white shadow-inner px-6 py-3 flex items-center justify-around">
+        
+        <button className="flex flex-col items-center text-gray-600 hover:text-blue-600">
+          <FileText size={24} />
+          <span className="text-xs">Docs</span>
+        </button>
+
+        <AddModal />
+
+        
+        <button className="flex flex-col items-center text-gray-600 hover:text-blue-600">
+          <User size={24} />
+          <span className="text-xs">Profile</span>
+        </button>
+      </footer>
+    </div>
+  );
+}
+
+        
+
