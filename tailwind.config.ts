@@ -23,8 +23,7 @@ const config: Config = {
         },
 
         'fade-bgd': {
-          '0%, 50%': { backgroundImage: "url('/dashboardIMG.jpg')"},
-          '55%, 100%': { backgroundImage: "url('/welcomeIMG.jpg')"}
+          '0%, 100%': { backgroundImage: "url('/welcomeIMG.jpg')"}
         }
       },
       backgroundImage: {
