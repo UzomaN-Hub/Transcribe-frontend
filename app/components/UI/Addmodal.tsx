@@ -30,7 +30,7 @@ export default function AddModal() {
 
             <div className="flex flex-col gap-3">
               {/* Live Record */}
-              <Link href="/dashboard/record">
+              <Link href="/dashboard/record" onClick={() => setIsOpen(false)}>
                 <button className="flex items-center gap-3 p-3 rounded-lg bg-blue-100 hover:bg-blue-200 transition w-full">
                   <Mic className="text-blue-600" />
                   <span className="text-gray-800 font-medium">Live Record</span>
@@ -38,7 +38,7 @@ export default function AddModal() {
               </Link>
 
               {/* Upload Audio */}
-              <Link href="/dashboard/upload">
+              <Link href="/dashboard/upload" onClick={() => setIsOpen(false)}>
                 <button className="flex items-center gap-3 p-3 rounded-lg bg-blue-100 hover:bg-blue-200 transition w-full">
                   <Upload className="text-blue-600" />
                   <span className="text-gray-800 font-medium">Upload Audio</span>
@@ -46,7 +46,7 @@ export default function AddModal() {
               </Link>
 
               {/* Text → Speech */}
-              <Link href="/dashboard/tts">
+              <Link href="/dashboard/tts" onClick={() => setIsOpen(false)}>
                 <button className="flex items-center gap-3 p-3 rounded-lg bg-blue-100 hover:bg-blue-200 transition w-full">
                   <Type className="text-blue-600" />
                   <span className="text-gray-800 font-medium">Text to Speech</span>
@@ -54,15 +54,13 @@ export default function AddModal() {
               </Link>
 
               {/* Translate */}
-              <Link href="/dashboard/translate">
+              <Link href="/dashboard/translate" onClick={() => setIsOpen(false)}>
                 <button className="flex items-center gap-3 p-3 rounded-lg bg-blue-100 hover:bg-blue-200 transition w-full">
                   <Languages className="text-blue-600" />
                   <span className="text-gray-800 font-medium">Translate</span>
                 </button>
               </Link>
             </div>
-
-
 
             {/* Cancel */}
             <button
@@ -77,5 +75,3 @@ export default function AddModal() {
     </div>
   );
 }
-
-            
