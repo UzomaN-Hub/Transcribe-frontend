@@ -11,7 +11,7 @@ export default function Home() {
       <div className="absolute inset-0 bg-black/40"></div>
 
       {/* Main content */}
-      <div className="relative z-10 cursor-pointer bg-gray-200/20 w-96 h-screen md:h-[90vh] items-center flex flex-col gap-2 transition-all duration-300 hover:shadow-2xl hover:shadow-white/20 hover:drop-shadow-[0_0_45px_rgba(128,128,128,0.3)]">
+      <div className="relative z-10 cursor-pointer bg-gray-200/20 w-96 2xl:w-[32rem] h-screen md:h-[90vh] items-center flex flex-col gap-2 transition-all duration-300 hover:shadow-2xl hover:shadow-white/20 hover:drop-shadow-[0_0_45px_rgba(128,128,128,0.3)]">
         <div className="flex items-center justify-center mt-40">
           <Mic size={100} color="white" />
         </div>
